@@ -7,8 +7,10 @@ An LLM (large language model) does one job: it reads text and guesses the **next
 ```python
 # Day 01: How LLMs work - your first API call
 import anthropic
+from dotenv import load_dotenv
 
-client = anthropic.Anthropic()          # finds your API key or `ant auth login` sign-in
+load_dotenv()                           # loads ANTHROPIC_API_KEY from the .env file
+client = anthropic.Anthropic()          # finds your API key automatically
 
 response = client.messages.create(
     model="claude-opus-5-5",            # which model to use
@@ -44,7 +46,7 @@ Notice: the reply is ~60 words, but output tokens is 236. That's because Claude 
 2. **The model has no memory.** `messages` is everything it knows in that call. To have a conversation, you keep the chat in a list and send the **whole list** every time. All of it has to fit in the **context window**, the most tokens one call can hold (about 1 million on Claude Opus 5.5).
 3. **Replies are a bit random.** The model gives every possible next token a probability, then picks one, like rolling weighted dice. **Temperature** is the classic setting for this: low means predictable, high means creative. The newest Claude models set it themselves, and sending `temperature` gives an error. On Claude you use `effort` (`low` / `medium` / `high`) instead, which sets how hard it thinks.
 
-**Run it:** `pip install anthropic`, sign in with `ant auth login` (or set the `ANTHROPIC_API_KEY` environment variable), then `python 01_first_call.py`.
+**Run it:** `pip install anthropic python-dotenv`. Make a file called `.env` in the repo folder containing `ANTHROPIC_API_KEY=your-key` (it's in `.gitignore`, so it never gets pushed). Then run `python day-01-how-llms-work\01_first_call.py`.
 
 ---
 

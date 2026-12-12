@@ -43,12 +43,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Then sign in to the Claude API with one of these:
+Then get an API key at https://platform.claude.com, make a file called `.env` in the repo folder, and put this one line in it:
 
-1. **Browser sign-in (easiest):** install the `ant` CLI and run `ant auth login`. No key to copy.
-2. **API key:** create one at https://platform.claude.com and set it as an environment variable:
-   `setx ANTHROPIC_API_KEY "your-key"` on Windows (then open a new terminal), or
-   `export ANTHROPIC_API_KEY="your-key"` on Mac/Linux.
+```
+ANTHROPIC_API_KEY=sk-ant-...your key...
+```
+
+`.env` is in `.gitignore`, so it never gets pushed.
 
 Never commit an API key. If you do by accident, delete the key in the console right away.
 

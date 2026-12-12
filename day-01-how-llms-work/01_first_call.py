@@ -1,7 +1,9 @@
 # Day 01: How LLMs work - your first API call
 import anthropic
+from dotenv import load_dotenv
 
-client = anthropic.Anthropic()          # finds your API key or `ant auth login` sign-in
+load_dotenv()                           # loads ANTHROPIC_API_KEY from the .env file
+client = anthropic.Anthropic()          # finds your API key automatically
 
 response = client.messages.create(
     model="claude-opus-5-5",            # which model to use
