@@ -1,22 +1,6 @@
-# Day 01: How LLMs work
+# Day 01: How LLMs work + your first API call
 
-An LLM (large language model) does one job: **read some text and guess the next token**.
-It adds that token to the text and guesses again, over and over, until it stops.
-It has **no memory**. Each call only knows what you send in that call, like a C function with no global variables.
-
-| Word | What it means | Example |
-|---|---|---|
-| token | a chunk of text the model reads (often part of a word) | `"unbelievable"` → `un` `believ` `able` |
-| context window | the most tokens one call can hold: your message, the chat so far, and the reply | about 1,000,000 tokens on Claude Opus 5.5 |
-| max_tokens | the most tokens the reply is allowed to use | `max_tokens=200` |
-| temperature | how random the next-token pick is (low = predictable, high = creative) | Claude's newest models set this themselves |
-| stop_reason | why the reply ended | `end_turn` = finished, `max_tokens` = cut off |
-
-Rule of thumb: 1 token ≈ 4 English characters, or about ¾ of a word. You pay per token.
-
-> **Note:** the newest Claude models don't accept a `temperature` setting anymore (sending one gives an error).
-> You still need the idea, because many other models and tutorials use it.
-> On Claude you control `effort` instead, which sets how hard the model thinks.
+An LLM (large language model) does one job: it reads text and guesses the **next token** (a small chunk of text, often part of a word). It adds that token on and guesses again, over and over, until it's done. Your Python program talks to it over the internet: you send a list of messages, and you get a reply back. It works like calling a function in C: arguments go in, a return value comes out, and **nothing is remembered between calls**.
 
 **Full example (`01_first_call.py`):**
 
@@ -43,7 +27,7 @@ print("Output tokens:", response.usage.output_tokens)
 print("Stop reason:", response.stop_reason)
 ```
 
-**Output** (your wording and numbers will be a little different, because the model samples randomly):
+**Example run** (your wording and numbers will be a little different each time, because the model picks tokens with some randomness):
 
 ```
 Reply: A token is a small chunk of text, like a word or part of a word, that a language model reads and writes.
@@ -52,24 +36,39 @@ Output tokens: 27
 Stop reason: end_turn
 ```
 
-**Run it:** `pip install anthropic`, sign in with `ant auth login` (or set the `ANTHROPIC_API_KEY` environment variable), then `python 01_first_call.py`.
+**The 3 key rules:**
 
-**The key idea:** `messages` is everything the model knows. If it's not in `messages`, the model doesn't know it.
+1. **Everything is tokens.** You pay per token, and limits are counted in tokens. In English, 1 token is about 4 characters, or ¾ of a word. `max_tokens` caps the reply. If the reply hits that cap, it gets cut off and `stop_reason` says `max_tokens` instead of `end_turn`.
+2. **The model has no memory.** `messages` is everything it knows in that call. To have a conversation, you keep the chat in a list and send the **whole list** every time. All of it has to fit in the **context window**, the most tokens one call can hold (about 1 million on Claude Opus 5.5).
+3. **Replies are a bit random.** The model gives every possible next token a probability, then picks one, like rolling weighted dice. **Temperature** is the classic setting for this: low means predictable, high means creative. The newest Claude models set it themselves, and sending `temperature` gives an error. On Claude you use `effort` (`low` / `medium` / `high`) instead, which sets how hard it thinks.
+
+**Run it:** `pip install anthropic`, sign in with `ant auth login` (or set the `ANTHROPIC_API_KEY` environment variable), then `python 01_first_call.py`.
 
 ---
 
-## Mini project: "Chat with memory"
+## Mini project: Chat with memory (`01_chat.py`)
 
-Make a chatbot that runs in a loop. You type a message, it replies, and it **remembers** what you said earlier.
-After every reply, print how many input tokens were sent. Type `quit` to stop.
+Turn the example into a chatbot that keeps running. You type, it replies, and it **remembers** what you said earlier. After each reply, print the input token count. Type `quit` to stop.
 
-Test it: tell it your name, chat for 2 more turns, then ask "What's my name?"
+Example run:
+
+```
+You: Hi, my name is Ye and I'm learning C.
+Claude: Nice to meet you, Ye! C is a great first language...
+(input tokens: 21)
+You: Give me one tip for pointers.
+Claude: Always initialise them, even if it's just to NULL...
+(input tokens: 74)
+You: What's my name?
+Claude: Your name is Ye!
+(input tokens: 131)
+You: quit
+```
 
 **Read the question first:**
-1. The model has no memory, so where do I have to store the conversation? (Hint: a Python list.)
-2. What do I add to that list after I type, and what do I add after it replies? (Hint: `"role": "user"` and `"role": "assistant"`.)
-3. What happens to the input token count each turn, and why?
 
-Answer those three questions before you type any code.
+1. What's the same as the example? (The client, the `messages.create` call, and printing the text blocks.)
+2. What's new? It runs in a loop, reads your typing with `input()`, and keeps a `messages` list that grows. After you type, what do you append to the list? After Claude replies, what do you append? (Hint: `"role": "user"` and `"role": "assistant"`.)
+3. Why does the input token count go up every turn?
 
-Save it as `01_chat.py` and paste it here when it runs.
+Tip: copy `01_first_call.py` to start. Make `messages = []` before the loop, and use `while True:` with `break` when you type `quit`. Paste it here when it runs.
