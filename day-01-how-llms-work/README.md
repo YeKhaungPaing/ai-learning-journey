@@ -12,7 +12,7 @@ client = anthropic.Anthropic()          # finds your API key or `ant auth login`
 
 response = client.messages.create(
     model="claude-opus-5-5",            # which model to use
-    max_tokens=200,                     # most tokens the reply may use
+    max_tokens=1000,                    # most tokens the reply may use (thinking counts too)
     messages=[
         {"role": "user", "content": "In one sentence, what is a token?"}
     ],
@@ -27,14 +27,16 @@ print("Output tokens:", response.usage.output_tokens)
 print("Stop reason:", response.stop_reason)
 ```
 
-**Example run** (your wording and numbers will be a little different each time, because the model picks tokens with some randomness):
+**Real run** (your wording and numbers will be a little different each time, because the model picks tokens with some randomness):
 
 ```
-Reply: A token is a small chunk of text, like a word or part of a word, that a language model reads and writes.
-Input tokens: 18
-Output tokens: 27
+Reply: A token is a small unit that represents something else. In AI language models, it's a chunk of text (like a word, part of a word, or punctuation mark) that the model reads and generates, while in security and crypto it's a piece of data representing access rights, identity, or value.
+Input tokens: 19
+Output tokens: 236
 Stop reason: end_turn
 ```
+
+Notice: the reply is ~60 words, but output tokens is 236. That's because Claude **thinks before answering**, and thinking tokens count as output too. When I first tried `max_tokens=200`, it ran out mid-sentence and the stop reason was `max_tokens`.
 
 **The 3 key rules:**
 

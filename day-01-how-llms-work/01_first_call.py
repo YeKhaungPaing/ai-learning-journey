@@ -5,7 +5,7 @@ client = anthropic.Anthropic()          # finds your API key or `ant auth login`
 
 response = client.messages.create(
     model="claude-opus-5-5",            # which model to use
-    max_tokens=200,                     # most tokens the reply may use
+    max_tokens=1000,                    # most tokens the reply may use (thinking counts too)
     messages=[
         {"role": "user", "content": "In one sentence, what is a token?"}
     ],
