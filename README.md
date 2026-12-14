@@ -33,6 +33,18 @@ I'm also learning C and C++ alongside this, so each day is about 1.5 to 3 hours.
 
 Days 13 to 17 here are write-ups of what I learned. The assistant's code itself stays private.
 
+## 🎮 Side track: learn ML by building games
+
+Small games where an AI learns by trial and error (reinforcement learning). Pure Python first, no installs, explained from zero.
+
+| Game | What the AI learns | Status |
+|---:|---|:---:|
+| 01 | [Treasure Robot: walk down a hallway to the treasure](games-01-treasure-robot/) | ✅ |
+| 02 | Maze Runner: find a path through a 2D maze | ⬜ |
+| 03 | Snake / Catch: play a tiny arcade game | ⬜ |
+| 04 | Tiny brain: swap the score table for a small neural network | ⬜ |
+| 05 | Learn to walk: a stick figure learns to walk | ⬜ |
+
 ## ⚙️ Setup (once)
 
 ```bash
